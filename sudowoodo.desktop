@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=SudoWoodo
+Comment=Enroll, verify, and delete fingerprints (fprintd)
+Exec=sudowoodo
+Icon=security-high-symbolic
+Terminal=false
+Categories=System;Settings;Security;
+Keywords=fingerprint;fprintd;biometric;sudo;
