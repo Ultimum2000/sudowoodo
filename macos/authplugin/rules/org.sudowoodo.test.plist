@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>class</key><string>rule</string>
+  <key>comment</key><string>SudoWoodo TEST right: fingerprint panel first, then the normal admin password dialog</string>
+  <key>k-of-n</key><integer>1</integer>
+  <key>rule</key><array><string>org.sudowoodo.finger</string><string>authenticate-admin-nonshared</string></array>
+  <key>version</key><integer>2</integer>
+</dict></plist>

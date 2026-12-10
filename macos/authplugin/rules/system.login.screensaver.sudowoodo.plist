@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>class</key><string>rule</string>
+  <key>comment</key><string>SudoWoodo: unlock by fingerprint, or the classic session owner/admin password dialog. Apple's original (use-login-window-ui) is in /usr/local/etc/sudowoodo/rights-orig/. Undo: sudo bash lock-screen.sh off</string>
+  <key>k-of-n</key><integer>1</integer>
+  <key>rule</key><array><string>org.sudowoodo.finger</string><string>authenticate-session-owner-or-admin</string></array>
+</dict></plist>

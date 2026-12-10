@@ -1,5 +1,21 @@
 # SudoWoodo
 
+Fingerprint sign-in for the Synaptics FS7606 (USB `06cb:00e9`) on **Linux and macOS**, with one set of
+prints shared by both: the sensor stores and matches prints on the chip, so a finger enrolled on one
+system works on the other.
+
+| | Linux | macOS (Hackintosh) |
+|---|---|---|
+| Manage prints (enroll / test / delete) | SudoWoodo app (this page) | [SudoWoodo.app + CLI](macos/README.md) |
+| `sudo` | ✅ | ✅ PAM module |
+| Admin prompts | ✅ polkit | ✅ authorization plugin (classic dialogs) |
+| Lock screen / login | ✅ | password only (see [macOS README](macos/README.md#lock-screen-and-login-window-password-only)) |
+| Debug logs / diagnostic dump | `tools/sudowoodo-diag-linux.sh` | `DEBUG=1` builds + `macos/sudowoodo-diag.sh` |
+
+It is not Touch ID: on macOS, Apple Pay, App Store purchases and other LocalAuthentication users can't use it.
+
+## Linux
+
 A native fingerprint manager for Linux, built on [fprintd](https://fprint.freedesktop.org/):
 enroll, verify, and delete fingerprints in a proper window — plus the thing
 no built-in panel offers, a switch that shows and controls whether
@@ -11,11 +27,15 @@ not to be a tree at all. Fitting, for a project that began with a
 "locked, encrypted-only" fingerprint sensor that turned out to speak
 plaintext all along.*
 
-SudoWoodo is the Linux half of a two-platform project. The macOS half — a
-userspace driver for the Synaptics FS7606 speaking plaintext BMKT over
-IOKit, a native SwiftUI app mirroring this one, and PAM integration — is
-in development. The sensor research behind it is in
+The macOS half — a userspace driver for the FS7606 speaking plaintext
+BMKT over IOKit (no kext), a SwiftUI app mirroring this one, a PAM module
+for `sudo` and an authorization plugin for admin prompts — lives in
+[macos/](macos/README.md). The sensor research behind both is in
 [docs/fs7606-findings.md](docs/fs7606-findings.md).
+
+Prints enrolled on Linux show up on macOS after one **Test Finger**. The
+other direction (a Mac-enrolled print in fprintd) needs an import of
+fprintd's record file, which is planned but not built yet.
 
 > GNOME Settings already has a fingerprint panel (Settings → Users →
 > Fingerprint Login), and this app doesn't pretend otherwise. It exists
@@ -100,7 +120,20 @@ sensor requirement**: the sensor accepts libfprint's plaintext BMKT
 protocol, and enroll + on-chip verify work with stock libfprint/fprintd.
 Full analysis: [docs/fs7606-findings.md](docs/fs7606-findings.md).
 The report prepared for the libfprint project is in
-[docs/upstream-libfprint-report.md](docs/upstream-libfprint-report.md).
+[docs/upstream-libfprint-report.md](docs/upstream-libfprint-report.md),
+and the follow-up with the macOS results in
+[docs/upstream-libfprint-followup.md](docs/upstream-libfprint-followup.md).
+
+## Reporting problems
+
+Attach a diagnostic dump to the issue:
+
+- Linux: `bash tools/sudowoodo-diag-linux.sh` (add `--debug` for a
+  debug-level fprintd log while you touch the sensor once)
+- macOS: rebuild with `DEBUG=1`, reproduce, then `bash macos/sudowoodo-diag.sh`
+
+Both write a `.tar.gz` you can look over first. They contain your user
+name and print ids, never fingerprint data or passwords.
 
 ## Development
 
